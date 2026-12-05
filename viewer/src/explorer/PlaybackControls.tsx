@@ -62,12 +62,12 @@ export function PlaybackControls({
       </Button>
       <span
         className="font-mono ds-text-body-xs-medium text-ds-text-subtle tabular-nums"
-        title={`${fmtDur(elapsedMs)} of ${fmtDur(durationMs)}`}
+        title={`${clock} UTC · ${fmtDur(elapsedMs)} of ${fmtDur(durationMs)}`}
       >
         {state.n
           ? `${(state.p + 1).toLocaleString()}/${state.n.toLocaleString()}`
           : '0/0'}{' '}
-        · {clock}
+        · {clock} UTC
       </span>
     </div>
   );
