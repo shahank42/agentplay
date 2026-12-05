@@ -2,7 +2,8 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { NuqsTestingAdapter } from 'nuqs/adapters/testing';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { setSidebarCollapsed } from '@/core/sessionLayout';
 import { sessionExplorerSessionSchema, type SessionMap } from '@/core/schema';
 import { listRows } from '@/data/memoryListing';
 import { SessionMapSourceProvider } from '@/data/SourceContext';
@@ -52,6 +53,10 @@ function pagedSource() {
 }
 
 let root: Root | null = null;
+
+beforeEach(() => {
+  setSidebarCollapsed(false);
+});
 
 afterEach(() => {
   act(() => root?.unmount());

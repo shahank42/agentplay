@@ -296,7 +296,7 @@ export function EventsPanel({
           {rows.length.toLocaleString()} events
         </span>
         <span className="ds-text-body-xs-medium text-ds-text-subtle">
-          categories follow the chips · click to pin on the timeline
+          times in UTC · categories follow the chips · click to pin on the timeline
         </span>
         <span className="flex-1" />
         <button

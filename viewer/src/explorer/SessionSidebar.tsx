@@ -706,7 +706,7 @@ export function SubagentFacts({
 }) {
   const parent = taskName(tasks, sub.parentTask);
   const rows: [string, string][] = [
-    ['When', spanLabel(startedAt, sub.startT, sub.endT)],
+    ['When', `${spanLabel(startedAt, sub.startT, sub.endT)} UTC`],
     ['Steps', `${sub.window.start + 1}–${sub.window.end + 1}`],
     ['Calls', `${sub.calls} · ${sub.requests} requests`],
     ['Cost', costLabel(sub.cost)],

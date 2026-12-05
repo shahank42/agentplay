@@ -402,6 +402,9 @@ export const resolveSidebarTab = (
   want && available.includes(want) ? want : (available[0] ?? 'insights');
 
 export const SIDEBAR_COLLAPSED_KEY = 'session-explorer:sidebar-collapsed';
+/** Below this viewport width (px), the sessions sidebar starts collapsed on
+ * first load when no user preference has been saved yet. */
+export const SIDEBAR_AUTO_COLLAPSE_WIDTH = 1100;
 
 type MaybeStorage = Pick<Storage, 'getItem' | 'setItem'> | null | undefined;
 
@@ -413,15 +416,23 @@ const defaultStorage = (): MaybeStorage => {
   }
 };
 
-/** Persisted collapsed state; false whenever storage is missing or throws. */
+const defaultViewportWidth = (): number | null =>
+  typeof window === 'undefined' ? null : window.innerWidth;
+
+/** Persisted collapsed state; when unset (or storage is missing/throws),
+ * defaults to collapsed below `SIDEBAR_AUTO_COLLAPSE_WIDTH`. */
 export function readSidebarCollapsed(
-  storage: MaybeStorage = defaultStorage()
+  storage: MaybeStorage = defaultStorage(),
+  viewportWidth: number | null = defaultViewportWidth()
 ): boolean {
   try {
-    return storage?.getItem(SIDEBAR_COLLAPSED_KEY) === '1';
+    const saved = storage?.getItem(SIDEBAR_COLLAPSED_KEY);
+    if (saved === '1') return true;
+    if (saved === '0') return false;
   } catch {
-    return false;
+    // fall through to the viewport default
   }
+  return viewportWidth != null && viewportWidth < SIDEBAR_AUTO_COLLAPSE_WIDTH;
 }
 
 export function writeSidebarCollapsed(

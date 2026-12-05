@@ -618,10 +618,14 @@ describe('sidebar', () => {
       getItem: (k: string) => mem.get(k) ?? null,
       setItem: (k: string, v: string) => void mem.set(k, v),
     };
-    expect(readSidebarCollapsed(storage)).toBe(false);
+    expect(readSidebarCollapsed(storage, 1400)).toBe(false);
+    expect(readSidebarCollapsed(storage, 900)).toBe(true);
+    writeSidebarCollapsed(false, storage);
+    expect(mem.get(SIDEBAR_COLLAPSED_KEY)).toBe('0');
+    expect(readSidebarCollapsed(storage, 900)).toBe(false);
     writeSidebarCollapsed(true, storage);
     expect(mem.get(SIDEBAR_COLLAPSED_KEY)).toBe('1');
-    expect(readSidebarCollapsed(storage)).toBe(true);
+    expect(readSidebarCollapsed(storage, 1400)).toBe(true);
     const broken = {
       getItem: () => {
         throw new Error('blocked');
@@ -630,9 +634,12 @@ describe('sidebar', () => {
         throw new Error('blocked');
       },
     };
-    expect(readSidebarCollapsed(broken)).toBe(false);
+    expect(readSidebarCollapsed(broken, 1400)).toBe(false);
+    expect(readSidebarCollapsed(broken, 900)).toBe(true);
     expect(() => writeSidebarCollapsed(true, broken)).not.toThrow();
-    expect(readSidebarCollapsed(null)).toBe(false);
+    expect(readSidebarCollapsed(null, 1400)).toBe(false);
+    expect(readSidebarCollapsed(null, 900)).toBe(true);
+    expect(readSidebarCollapsed(null, null)).toBe(false);
   });
 });
 
@@ -1441,9 +1448,9 @@ describe('axisTickLabels', () => {
   const start = '2026-10-21T07:04:00Z';
   const H = 3_600_000;
 
-  it('is plain HH:MM within the start day', () => {
+  it('labels the first tick UTC and keeps the rest plain HH:MM within the start day', () => {
     expect(axisTickLabels(start, [0, H, 3 * H])).toEqual([
-      '07:04',
+      '07:04 UTC',
       '08:04',
       '10:04',
     ]);
@@ -1453,12 +1460,12 @@ describe('axisTickLabels', () => {
     // A 26.9h session: the axis used to read 07:04 08:04 02:22 07:46 09:58.
     expect(
       axisTickLabels(start, [0, H, 19.3 * H, 24.7 * H, 26.9 * H])
-    ).toEqual(['07:04', '08:04', 'Oct 22 02:22', '07:46', '09:58']);
+    ).toEqual(['07:04 UTC', '08:04', 'Oct 22 02:22', '07:46', '09:58']);
   });
 
   it('dates every tick that starts another day, across many days', () => {
     expect(axisTickLabels(start, [0, 30 * H, 60 * H, 250 * H])).toEqual([
-      '07:04',
+      '07:04 UTC',
       'Oct 22 13:04',
       'Oct 23 19:04',
       'Oct 31 17:04',
@@ -1468,7 +1475,7 @@ describe('axisTickLabels', () => {
   it('flips at midnight, not after 24h', () => {
     const late = '2026-10-21T23:50:00Z';
     expect(axisTickLabels(late, [0, 9 * 60_000, 11 * 60_000])).toEqual([
-      '23:50',
+      '23:50 UTC',
       '23:59',
       'Oct 22 00:01',
     ]);
