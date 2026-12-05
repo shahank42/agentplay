@@ -234,7 +234,7 @@ export function MapPane({
   // selection too (`mapChipSelection`).
   const chips = mapChipSelection(selected, onPath != null);
   return (
-    <section className="flex h-full min-h-0 min-w-0 flex-col rounded-xl border border-ds-border-subtlest bg-ds-surface-white p-3">
+    <section className="flex h-[340px] min-w-0 flex-col rounded-xl border border-ds-border-subtlest bg-ds-surface-white p-3 min-[820px]:h-full min-[820px]:min-h-0">
       {hasReplayEvents(map) ? (
         <SessionMapSvg
           onNodeAction={onNodeAction}

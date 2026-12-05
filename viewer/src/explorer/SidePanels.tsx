@@ -172,7 +172,7 @@ export function SidePanels({
     parseAsStringEnum<PanelTab>([...PANEL_TABS]).withDefault('task')
   );
   return (
-    <aside className="flex h-full min-h-0 min-w-0 flex-col gap-3">
+    <aside className="flex min-w-0 flex-col gap-3 min-[820px]:h-full min-[820px]:min-h-0">
       <div
         role="tablist"
         aria-label="Session details"
