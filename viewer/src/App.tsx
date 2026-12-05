@@ -169,7 +169,7 @@ export function App() {
   );
 
   return (
-    <div className="flex h-screen min-h-[700px] w-full flex-col gap-3 px-6 py-3">
+    <div className="flex h-screen min-h-[700px] w-full flex-col gap-3 px-4 py-3 lg:px-6">
       <SessionMapSourceProvider source={source}>
         <SampleModeProvider value={sampleMode}>
         <AppBar

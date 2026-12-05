@@ -317,7 +317,7 @@ export function SessionExplorer({
         'grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] gap-4',
         collapsed
           ? 'grid-cols-[40px_minmax(0,1fr)]'
-          : 'grid-cols-[300px_minmax(0,1fr)]'
+          : 'grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]'
       )}
     >
       <ExplorerBody
@@ -405,7 +405,7 @@ function ExplorerBody({
       <>
         {listSidebar}
         {column(
-          <div className="grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)_300px] items-start gap-4 overflow-hidden">
+          <div className="grid min-h-0 min-w-0 grid-cols-1 items-start gap-4 overflow-hidden min-[820px]:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_300px]">
             <MapSkeleton />
             <SidePanelsSkeleton />
           </div>
@@ -669,7 +669,7 @@ function MapPlayerBody({
       </SidebarSlot>
       <div
         ref={columnRef}
-        className="flex min-h-0 min-w-0 flex-col gap-3 outline-none"
+        className="flex min-h-0 min-w-0 flex-col gap-3 overflow-y-auto outline-none"
         style={
           dockExtra ? { height: `calc(100% + ${dockExtra}px)` } : undefined
         }
@@ -701,9 +701,10 @@ function MapPlayerBody({
           }
         />
         {/* The middle row takes whatever height the docked timeline
-            leaves; the map scales into it and the details column scrolls
+            leaves, down to a usable floor (the column scrolls on shorter
+            viewports); the map scales into it and the details column scrolls
             inside itself. */}
-        <div className="grid min-h-0 min-w-0 flex-1 grid-cols-[minmax(0,1fr)_300px] grid-rows-[minmax(0,1fr)] gap-4">
+        <div className="grid min-w-0 shrink-0 grid-cols-1 gap-4 min-[820px]:min-h-[340px] min-[820px]:flex-1 min-[820px]:shrink min-[820px]:grid-cols-[minmax(0,1fr)_280px] min-[820px]:grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_300px]">
           <MapPane
             map={map}
             model={model}

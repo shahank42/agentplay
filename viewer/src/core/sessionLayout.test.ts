@@ -618,10 +618,14 @@ describe('sidebar', () => {
       getItem: (k: string) => mem.get(k) ?? null,
       setItem: (k: string, v: string) => void mem.set(k, v),
     };
-    expect(readSidebarCollapsed(storage)).toBe(false);
+    expect(readSidebarCollapsed(storage, 1400)).toBe(false);
+    expect(readSidebarCollapsed(storage, 900)).toBe(true);
+    writeSidebarCollapsed(false, storage);
+    expect(mem.get(SIDEBAR_COLLAPSED_KEY)).toBe('0');
+    expect(readSidebarCollapsed(storage, 900)).toBe(false);
     writeSidebarCollapsed(true, storage);
     expect(mem.get(SIDEBAR_COLLAPSED_KEY)).toBe('1');
-    expect(readSidebarCollapsed(storage)).toBe(true);
+    expect(readSidebarCollapsed(storage, 1400)).toBe(true);
     const broken = {
       getItem: () => {
         throw new Error('blocked');
@@ -630,9 +634,12 @@ describe('sidebar', () => {
         throw new Error('blocked');
       },
     };
-    expect(readSidebarCollapsed(broken)).toBe(false);
+    expect(readSidebarCollapsed(broken, 1400)).toBe(false);
+    expect(readSidebarCollapsed(broken, 900)).toBe(true);
     expect(() => writeSidebarCollapsed(true, broken)).not.toThrow();
-    expect(readSidebarCollapsed(null)).toBe(false);
+    expect(readSidebarCollapsed(null, 1400)).toBe(false);
+    expect(readSidebarCollapsed(null, 900)).toBe(true);
+    expect(readSidebarCollapsed(null, null)).toBe(false);
   });
 });
 
