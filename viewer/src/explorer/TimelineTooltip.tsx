@@ -38,7 +38,7 @@ export function TimelineTooltip({
         />
         <span className="truncate">{D.title}</span>
         <span className="ml-auto shrink-0 font-mono ds-text-body-xs-medium text-ds-text-subtle">
-          #{i} · {clockAt(map.session.startedAt, ev.t)}
+          #{i} · {clockAt(map.session.startedAt, ev.t)} UTC
         </span>
       </div>
       {ev.kind !== 'llm' && D.detail ? (

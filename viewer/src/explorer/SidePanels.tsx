@@ -619,7 +619,7 @@ function TaskDetail({
         rows={[
           [
             'Span',
-            `${clockAt(sessionStart, task.startT).slice(0, 5)}–${clockAt(sessionStart, task.endT).slice(0, 5)} · ${fmtDur(task.endT - task.startT)}`,
+            `${clockAt(sessionStart, task.startT).slice(0, 5)}–${clockAt(sessionStart, task.endT).slice(0, 5)} UTC · ${fmtDur(task.endT - task.startT)}`,
           ],
           ['Prompt', promptLine(summary)],
           ['Requests', String(summary.requests)],
@@ -666,7 +666,7 @@ function SessionSummary({
         rows={[
           [
             'Span',
-            `${clockAt(sessionStart, 0).slice(0, 5)}–${clockAt(sessionStart, map.session.durationMs).slice(0, 5)} · ${fmtDur(map.session.durationMs)}`,
+            `${clockAt(sessionStart, 0).slice(0, 5)}–${clockAt(sessionStart, map.session.durationMs).slice(0, 5)} UTC · ${fmtDur(map.session.durationMs)}`,
           ],
           [noun.many, String(taskCount)],
           ['Requests', String(summary.requests)],
@@ -1123,18 +1123,21 @@ function FeedCard({
     <SideCard
       title="Recent activity"
       aside={
-        isCatFilter(filter) ? (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => void setFilter('all')}
-            title="Clear the tool-category filter"
-            className="h-6 gap-1 px-2"
-          >
-            {catLabel(filter.slice(4))}
-            <X size={10} aria-hidden />
-          </Button>
-        ) : null
+        <span className="inline-flex items-center gap-1.5">
+          {isCatFilter(filter) ? (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void setFilter('all')}
+              title="Clear the tool-category filter"
+              className="h-6 gap-1 px-2"
+            >
+              {catLabel(filter.slice(4))}
+              <X size={10} aria-hidden />
+            </Button>
+          ) : null}
+          <span className="font-mono">UTC</span>
+        </span>
       }
     >
       <p className="mb-2 ds-text-body-xs-medium text-ds-text-subtle">
